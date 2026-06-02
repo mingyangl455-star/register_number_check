@@ -195,7 +195,7 @@
               </div>
               <svg class="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
-            <input id="birthdayInput" type="date" class="hidden-date-input" />
+            <input id="birthdayInput" type="date" value="2013-06-02" class="hidden-date-input" />
           </div>
         </div>
 
@@ -282,7 +282,8 @@
 
   <script>
     const DEFAULT_NICKNAME = '老林15933335272';
-    const state = { nickname: DEFAULT_NICKNAME, birthday: '', gender: null };
+    const DEFAULT_BIRTHDAY = '2013-06-02';
+    const state = { nickname: DEFAULT_NICKNAME, birthday: DEFAULT_BIRTHDAY, gender: null };
     let pendingSkippedGender = false;
 
     const mainScreen = document.getElementById('mainScreen');
@@ -427,11 +428,11 @@
 
     function resetDemo() {
       state.nickname = DEFAULT_NICKNAME;
-      state.birthday = '';
+      state.birthday = DEFAULT_BIRTHDAY;
       state.gender = null;
       pendingSkippedGender = false;
       nicknameInput.value = DEFAULT_NICKNAME;
-      birthdayInput.value = '';
+      birthdayInput.value = DEFAULT_BIRTHDAY;
       updateBirthdayUI();
       updateGenderUI();
       hideAllModals();
@@ -490,6 +491,8 @@
     backBtn.addEventListener('click', () => showToast('返回上一步（Demo 演示）'));
 
     resetBtn.addEventListener('click', resetDemo);
+
+    updateBirthdayUI();
 
     // Status bar time
     const now = new Date();
