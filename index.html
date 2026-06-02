@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>注册 - 个人信息</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#7F56FF',
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'PingFang SC', 'Helvetica Neue', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .phone-frame {
+      border: 12px solid #1f2937;
+      border-radius: 44px;
+      overflow: hidden;
+      position: relative;
+      background: #fff;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 28px;
+      background: #1f2937;
+      border-radius: 0 0 20px 20px;
+      z-index: 50;
+    }
+
+    .phone-inner {
+      position: absolute;
+      top: 28px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+    }
+
+    .screen-bg {
+      background: linear-gradient(180deg, #c8b8f0 0%, #e8d4f0 35%, #f5eef8 60%, #dceef5 100%);
+    }
+
+    .progress-track {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .progress-fill {
+      background: #fff;
+    }
+
+    .gender-btn {
+      background: rgba(255, 255, 255, 0.55);
+      color: #666;
+      transition: all 0.2s ease;
+    }
+
+    .gender-btn.selected {
+      background: #7F56FF;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .gender-btn.pulse-hint {
+      animation: pulseHint 0.6s ease 2;
+    }
+
+    .nickname-field.pulse-hint {
+      animation: pulseHint 0.6s ease 2;
+      border-radius: 12px;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(127, 86, 255, 0); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 6px rgba(127, 86, 255, 0.25); }
+    }
+
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-card {
+      animation: modalIn 0.25s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .toast {
+      animation: toastIn 0.3s ease-out;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .hidden-date-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .success-screen {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+
+  <p class="mb-4 text-sm text-gray-500">注册流程 · 个人信息 Demo</p>
+
+  <div class="phone-frame w-[375px] h-[812px]">
+    <div class="phone-notch"></div>
+    <div class="phone-inner" id="phoneInner">
+      <!-- Main screen -->
+      <div id="mainScreen" class="screen-bg h-full flex flex-col relative">
+        <!-- Status bar -->
+        <div class="flex items-center justify-between px-6 pt-2 pb-1 text-xs font-semibold text-gray-900">
+          <span id="statusTime">10:15</span>
+          <div class="flex items-center gap-1">
+            <svg class="w-4 h-3" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.5"/><rect x="5" y="5" width="3" height="7" rx="0.5"/><rect x="10" y="2" width="3" height="10" rx="0.5"/><rect x="15" y="0" width="3" height="12" rx="0.5"/></svg>
+            <svg class="w-4 h-3" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5C5.5 2.5 3.2 3.5 1.5 5.2L0 3.7C2.1 1.6 4.9 0.5 8 0.5s5.9 1.1 8 3.2l-1.5 1.5C12.8 3.5 10.5 2.5 8 2.5z"/><path d="M8 6c-1.7 0-3.2.7-4.3 1.8L2.2 6.3C3.7 4.8 5.7 4 8 4s4.3.8 5.8 2.3l-1.5 1.5C11.2 6.7 9.7 6 8 6z"/><circle cx="8" cy="10" r="1.5"/></svg>
+            <span class="text-[10px] ml-0.5">40%</span>
+            <svg class="w-6 h-3 ml-0.5" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="20" height="11" rx="2"/><rect x="21" y="3.5" width="2.5" height="5" rx="1" fill="currentColor" stroke="none"/><rect x="2" y="2" width="14" height="8" rx="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+
+        <!-- Nav + progress -->
+        <div class="px-5 pt-2 pb-4">
+          <div class="flex items-center gap-3 mb-5">
+            <button id="backBtn" class="w-9 h-9 rounded-full bg-white/70 flex items-center justify-center shadow-sm active:scale-95 transition-transform">
+              <svg class="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <div class="flex-1 h-1.5 rounded-full progress-track overflow-hidden">
+              <div class="h-full w-1/2 rounded-full progress-fill"></div>
+            </div>
+          </div>
+
+          <h1 class="text-[28px] font-bold text-gray-900 leading-tight mb-3">个人信息</h1>
+          <p class="text-[15px] text-gray-700 leading-relaxed">
+            填写性别和出生日期，以便我们给你推荐合适的朋友和语伴。
+          </p>
+          <p class="text-[15px] text-gray-700 leading-relaxed mt-1">
+            你无需向其他用户展示你的性别和年龄。
+          </p>
+        </div>
+
+        <!-- Form card -->
+        <div class="px-5">
+          <div class="bg-white/90 backdrop-blur-sm rounded-[20px] overflow-hidden shadow-sm">
+            <div id="nicknameField" class="nickname-field px-4 pt-4 pb-3 border-b border-gray-200/60">
+              <label class="text-[13px] text-gray-400 block mb-0.5">昵称</label>
+              <input
+                id="nicknameInput"
+                type="text"
+                value="老林15933335272"
+                class="w-full text-[17px] font-semibold text-gray-900 bg-transparent outline-none placeholder:text-gray-400"
+                placeholder="请输入昵称"
+              />
+            </div>
+            <button id="birthdayBtn" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-gray-50/50 transition-colors">
+              <div>
+                <span id="birthdayLabel" class="text-[13px] text-gray-400 block mb-0.5 hidden">生日</span>
+                <span id="birthdayDisplay" class="text-[17px] text-gray-400">生日</span>
+              </div>
+              <svg class="w-4 h-4 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <input id="birthdayInput" type="date" class="hidden-date-input" />
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div id="genderSection" class="px-5 mt-3 flex gap-3">
+          <button id="genderMale" type="button" class="gender-btn flex-1 py-[18px] rounded-[20px] text-[17px] font-medium active:scale-[0.98] transition-transform">男</button>
+          <button id="genderFemale" type="button" class="gender-btn flex-1 py-[18px] rounded-[20px] text-[17px] font-medium active:scale-[0.98] transition-transform">女</button>
+        </div>
+
+        <!-- Spacer -->
+        <div class="flex-1"></div>
+
+        <!-- Next button -->
+        <div class="px-5 pb-8 pt-4">
+          <button id="mainNextBtn" type="button" class="w-full py-4 rounded-full bg-brand text-white text-lg font-semibold shadow-lg shadow-brand/30 active:scale-[0.98] transition-transform">
+            下一步
+          </button>
+        </div>
+
+        <!-- Home indicator -->
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-900 rounded-full opacity-80"></div>
+      </div>
+
+      <!-- Success screen (hidden) -->
+      <div id="successScreen" class="screen-bg h-full hidden flex-col items-center justify-center success-screen">
+        <div class="w-16 h-16 rounded-full bg-brand flex items-center justify-center mb-4">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2">进入下一步</h2>
+        <p id="successSummary" class="text-sm text-gray-600 text-center px-8 mb-8"></p>
+        <button id="resetBtn" type="button" class="px-6 py-2.5 rounded-full border border-brand text-brand text-sm font-medium active:scale-95 transition-transform">
+          重新体验
+        </button>
+      </div>
+
+      <!-- Gender modal -->
+      <div id="genderModal" class="absolute inset-0 z-40 hidden">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="absolute inset-0 flex items-center justify-center px-8">
+          <div class="modal-card bg-white rounded-3xl w-full max-w-[300px] overflow-hidden shadow-xl">
+            <div class="px-6 pt-8 pb-6">
+              <p class="text-center text-[17px] font-bold text-gray-900 leading-snug">
+                为了能让更多人找到你，请选择你的性别
+              </p>
+            </div>
+            <div class="flex gap-3 px-5 pb-5">
+              <button id="genderModalNextBtn" type="button" class="flex-1 py-3.5 rounded-full bg-gray-100 text-gray-900 text-base font-medium active:scale-95 transition-transform">
+                下一步
+              </button>
+              <button id="genderModalSelectBtn" type="button" class="flex-1 py-3.5 rounded-full bg-brand text-white text-base font-semibold active:scale-95 transition-transform">
+                选择
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nickname phone modal -->
+      <div id="nicknameModal" class="absolute inset-0 z-50 hidden">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="absolute inset-0 flex items-center justify-center px-8">
+          <div class="modal-card bg-white rounded-3xl w-full max-w-[300px] overflow-hidden shadow-xl">
+            <div class="px-6 pt-8 pb-6">
+              <p class="text-center text-[17px] font-bold text-gray-900 leading-snug">
+                您的昵称包含电话号码，可能会影响您的用户体验，换个名字试试吧。
+              </p>
+            </div>
+            <div class="flex gap-3 px-5 pb-5">
+              <button id="nicknameModalNextBtn" type="button" class="flex-1 py-3.5 rounded-full bg-gray-100 text-gray-900 text-base font-medium active:scale-95 transition-transform">
+                下一步
+              </button>
+              <button id="nicknameModalEditBtn" type="button" class="flex-1 py-3.5 rounded-full bg-brand text-white text-base font-semibold active:scale-95 transition-transform">
+                修改昵称
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="absolute bottom-24 left-1/2 -translate-x-1/2 bg-gray-900/85 text-white text-sm px-4 py-2 rounded-full hidden z-50 whitespace-nowrap toast"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_NICKNAME = '老林15933335272';
+    const state = { nickname: DEFAULT_NICKNAME, birthday: '', gender: null };
+    let pendingSkippedGender = false;
+
+    const mainScreen = document.getElementById('mainScreen');
+    const successScreen = document.getElementById('successScreen');
+    const genderModal = document.getElementById('genderModal');
+    const nicknameModal = document.getElementById('nicknameModal');
+    const nicknameInput = document.getElementById('nicknameInput');
+    const nicknameField = document.getElementById('nicknameField');
+    const birthdayBtn = document.getElementById('birthdayBtn');
+    const birthdayInput = document.getElementById('birthdayInput');
+    const birthdayDisplay = document.getElementById('birthdayDisplay');
+    const birthdayLabel = document.getElementById('birthdayLabel');
+    const genderMale = document.getElementById('genderMale');
+    const genderFemale = document.getElementById('genderFemale');
+    const mainNextBtn = document.getElementById('mainNextBtn');
+    const genderModalNextBtn = document.getElementById('genderModalNextBtn');
+    const genderModalSelectBtn = document.getElementById('genderModalSelectBtn');
+    const nicknameModalNextBtn = document.getElementById('nicknameModalNextBtn');
+    const nicknameModalEditBtn = document.getElementById('nicknameModalEditBtn');
+    const backBtn = document.getElementById('backBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const successSummary = document.getElementById('successSummary');
+    const toast = document.getElementById('toast');
+
+    function syncNicknameFromInput() {
+      state.nickname = nicknameInput.value.trim() || DEFAULT_NICKNAME;
+    }
+
+    function nicknameContainsPhone(text) {
+      const s = text.replace(/[\s\-()（）]/g, '');
+      if (/1[3-9]\d{9}/.test(s)) return true;
+      if (/\d{11,}/.test(s)) return true;
+      return /\d{7,}/.test(s);
+    }
+
+    function formatBirthday(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${y}/${m}/${d}`;
+    }
+
+    function updateGenderUI() {
+      genderMale.classList.toggle('selected', state.gender === 'male');
+      genderFemale.classList.toggle('selected', state.gender === 'female');
+    }
+
+    function updateBirthdayUI() {
+      if (state.birthday) {
+        birthdayLabel.classList.remove('hidden');
+        birthdayDisplay.textContent = formatBirthday(state.birthday);
+        birthdayDisplay.classList.remove('text-gray-400');
+        birthdayDisplay.classList.add('text-gray-900', 'font-medium');
+      } else {
+        birthdayLabel.classList.add('hidden');
+        birthdayDisplay.textContent = '生日';
+        birthdayDisplay.classList.add('text-gray-400');
+        birthdayDisplay.classList.remove('text-gray-900', 'font-medium');
+      }
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add('hidden'), 2000);
+    }
+
+    function showGenderModal() {
+      nicknameModal.classList.add('hidden');
+      genderModal.classList.remove('hidden');
+    }
+
+    function hideGenderModal() {
+      genderModal.classList.add('hidden');
+    }
+
+    function showNicknameModal(skippedGender) {
+      pendingSkippedGender = !!skippedGender;
+      hideGenderModal();
+      nicknameModal.classList.remove('hidden');
+    }
+
+    function hideNicknameModal() {
+      nicknameModal.classList.add('hidden');
+    }
+
+    function hideAllModals() {
+      hideGenderModal();
+      hideNicknameModal();
+    }
+
+    function proceedAfterMainNext() {
+      syncNicknameFromInput();
+      if (!state.gender) {
+        showGenderModal();
+        return;
+      }
+      if (nicknameContainsPhone(state.nickname)) {
+        showNicknameModal(false);
+        return;
+      }
+      goToNextStep(false);
+    }
+
+    function proceedAfterGenderModalNext() {
+      syncNicknameFromInput();
+      if (nicknameContainsPhone(state.nickname)) {
+        showNicknameModal(true);
+        return;
+      }
+      goToNextStep(true);
+    }
+
+    function pulseGenderSection() {
+      genderMale.classList.add('pulse-hint');
+      genderFemale.classList.add('pulse-hint');
+      setTimeout(() => {
+        genderMale.classList.remove('pulse-hint');
+        genderFemale.classList.remove('pulse-hint');
+      }, 1200);
+    }
+
+    function pulseNicknameField() {
+      nicknameField.classList.add('pulse-hint');
+      nicknameInput.focus();
+      nicknameInput.select();
+      setTimeout(() => nicknameField.classList.remove('pulse-hint'), 1200);
+    }
+
+    function goToNextStep(skippedGender) {
+      hideAllModals();
+      pendingSkippedGender = false;
+      mainScreen.classList.add('hidden');
+      mainScreen.classList.remove('flex');
+      successScreen.classList.remove('hidden');
+      successScreen.classList.add('flex');
+
+      const genderText = state.gender === 'male' ? '男' : state.gender === 'female' ? '女' : skippedGender ? '未填写（已跳过）' : '未填写';
+      const birthdayText = state.birthday ? formatBirthday(state.birthday) : '未填写';
+      successSummary.textContent = `昵称：${state.nickname || '未填写'}\n生日：${birthdayText}\n性别：${genderText}`;
+    }
+
+    function resetDemo() {
+      state.nickname = DEFAULT_NICKNAME;
+      state.birthday = '';
+      state.gender = null;
+      pendingSkippedGender = false;
+      nicknameInput.value = DEFAULT_NICKNAME;
+      birthdayInput.value = '';
+      updateBirthdayUI();
+      updateGenderUI();
+      hideAllModals();
+      successScreen.classList.add('hidden');
+      successScreen.classList.remove('flex');
+      mainScreen.classList.remove('hidden');
+      mainScreen.classList.add('flex');
+    }
+
+    nicknameInput.addEventListener('input', (e) => {
+      state.nickname = e.target.value.trim();
+    });
+
+    birthdayBtn.addEventListener('click', () => {
+      if (birthdayInput.showPicker) {
+        birthdayInput.showPicker();
+      } else {
+        birthdayInput.click();
+      }
+    });
+
+    birthdayInput.addEventListener('change', (e) => {
+      state.birthday = e.target.value;
+      updateBirthdayUI();
+    });
+
+    genderMale.addEventListener('click', () => {
+      state.gender = 'male';
+      updateGenderUI();
+    });
+
+    genderFemale.addEventListener('click', () => {
+      state.gender = 'female';
+      updateGenderUI();
+    });
+
+    mainNextBtn.addEventListener('click', proceedAfterMainNext);
+
+    genderModalSelectBtn.addEventListener('click', () => {
+      hideGenderModal();
+      pulseGenderSection();
+    });
+
+    genderModalNextBtn.addEventListener('click', proceedAfterGenderModalNext);
+
+    nicknameModalEditBtn.addEventListener('click', () => {
+      hideNicknameModal();
+      pulseNicknameField();
+    });
+
+    nicknameModalNextBtn.addEventListener('click', () => {
+      syncNicknameFromInput();
+      goToNextStep(pendingSkippedGender);
+    });
+
+    backBtn.addEventListener('click', () => showToast('返回上一步（Demo 演示）'));
+
+    resetBtn.addEventListener('click', resetDemo);
+
+    // Status bar time
+    const now = new Date();
+    document.getElementById('statusTime').textContent =
+      `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  </script>
+</body>
+</html>
